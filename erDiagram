@@ -1,0 +1,76 @@
+erDiagram
+    USER {
+        string _id
+        string email
+        string password_hash
+        string role "Customer, Sales, or Admin"
+    }
+
+    CUSTOMER {
+        string _id
+        string user_id "Links to USER login"
+        string company_name
+        string contact_person
+        string phone
+        string billing_info
+        string billing_status
+    }
+
+    PRODUCT {
+        string _id
+        string name
+        string description
+        number base_price
+        string type "Product or Service"
+        boolean is_active
+    }
+
+    ORDER {
+        string _id
+        string user_id "Links to USER login for fast search"
+        string customer_id
+        string sales_account_id
+        date order_date
+        string delivery_status
+        string billing_status
+        number total_price
+    }
+
+    ORDER_ITEM {
+        string product_id
+        string name
+        number quantity
+        number base_price
+        number final_negotiated_price
+    }
+
+    GUARANTEE {
+        date start_date
+        date end_date
+        boolean is_active
+    }
+
+    SUPPORT {
+        string package_type
+        string level
+        date start_date
+        date end_date
+        boolean is_active
+    }
+
+    AUDIT_LOG {
+        string _id
+        string order_id
+        string user_id "Who made the change"
+        string action "What changed"
+        date timestamp
+    }
+
+    USER ||--o{ CUSTOMER : "Logs into"
+    USER ||--o{ ORDER : "Places or Manages"
+    CUSTOMER ||--o{ ORDER : "Owns"
+    ORDER ||--|{ ORDER_ITEM : "Contains"
+    PRODUCT ||--o{ ORDER_ITEM : "Sold as"
+    ORDER ||--o| GUARANTEE : "Includes"
+    ORDER ||--o| SUPPORT : "Includes"
+    ORDER ||--o{ AUDIT_LOG : "Tracked by"
